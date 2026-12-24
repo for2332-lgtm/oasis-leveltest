@@ -129,7 +129,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .ch2-qnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
 .ch2-qask{font-weight:700;color:var(--ink);font-size:15px;padding-top:3px}
 .ch2-passage{background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:12px 13px;margin:8px 0 12px;font-size:14.5px;line-height:2.05;color:var(--ink2)}
-.ch2-mk{display:inline-block;min-width:16px;height:16px;line-height:15px;text-align:center;font-size:12px;font-weight:700;color:var(--gold);margin-right:1px;vertical-align:baseline}
+.ch2-mk{font-size:.72em;font-weight:700;color:var(--gold);vertical-align:.34em;margin:0 1px}
+.ch2-blank{color:var(--gold);font-weight:700;letter-spacing:.5px}
 .ch2-ul{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold2);font-weight:600;color:var(--ink)}
 .ch2-opts{display:flex;flex-direction:column;gap:7px}
 .ch2-opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--border);border-radius:3px;cursor:pointer;background:var(--paper);font-size:15px;color:var(--ink2)}
@@ -686,6 +687,7 @@ const CH2G=[
 
 const CH2W=[
  {ko:"밑줄 친 thinking about it this way가 의미하는 바를 <보기>로 쓰시오.", tag:"regard A as B / 전치사구",
+  passage:`Have you heard someone say, "He has no one to blame but himself" for some problem? Although individual behavior can contribute to social problems, our individual experiences are often largely beyond our own control. If a person sinks into debt because of overspending or credit card abuse, other people often consider the problem to be the result of the individual's personal failings. However, <u class="ch2-ul">thinking about it this way</u> overlooks debt among people in low-income brackets who have no other way than debt to acquire basic necessities of life.`,
   cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 반드시 한 단어(as)를 추가"],
   bank:[{t:"regarding",v:["regarding","regarding as"]},{t:"a person's debt",v:["a person's debt","a person's debt as"]},{t:"the outcome of",v:["the outcome of","the outcome of as"]},{t:"private",v:["private","private as"]},{t:"failure"}],
   accept:["regarding a person's debt as the outcome of private failure"],
@@ -695,6 +697,7 @@ const CH2W=[
       "★ 'a person's debt'를 꾸욱 눌러 'a person's debt as'로 바꿔 as를 넣는다."]},
 
  {ko:"빈칸을 <보기>로 완성하시오. (사람들은 과일 맛 음료를 정확히 식별하기 어려워한다)", tag:"find + it(가목적어) + 형용사 + to부정사",
+  passage:`Although it is obvious that part of our assessment of food is its visual appearance, it is perhaps surprising how visual input can override taste and smell. <b class="ch2-blank">______________</b> if the colour is wrong, for instance an orange drink that is coloured green. One study of Bordeaux University students of wine revealed that they chose tasting notes appropriate for red wines, such as 'prune and chocolate', when they were given white wine coloured with a red dye.`,
   cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 반드시 한 단어만 변형"],
   bank:[{t:"people",v:["people","person"]},{t:"find",v:["find","finds","found"]},{t:"it"},{t:"difficultly",v:["difficultly","difficult","difficulty"]},{t:"to"},{t:"correctly identify",v:["correctly identify","correctly identifies","correctly identifying"]},{t:"fruit-flavoured"},{t:"drinks",v:["drinks","drink"]}],
   accept:["people find it difficult to correctly identify fruit-flavoured drinks"],
@@ -704,6 +707,7 @@ const CH2W=[
       "★ it은 가목적어, 진짜 목적어는 to correctly identify ~ 이다."]},
 
  {ko:"글의 주제를 <보기>로 완성하시오. (제한된 시간에 창의적인 음악적 아이디어를 끌어내는 것의 어려움)", tag:"of + 동명사 / 형용사 변형",
+  passage:`The development of creative musical ideas takes time. Schools are set up such that teachers must work on a strict and limited time schedule, with few precious moments allowed in a week for music instruction. Researchers have provided evidence that when given shorter time to work on a creative task, subjects produced lower scores on fluency, flexibility, and originality tests. Students produce their most original ideas later in creative tasks rather than earlier, and need a significant amount of undisturbed time when composing.`,
   cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 두 단어를 변형","어법·철자 오류는 오답"],
   bank:[{t:"difficulties"},{t:"of"},{t:"draw out",v:["draw out","drawing out","draws out","drew out"]},{t:"create",v:["create","creative","creating","creation"]},{t:"musical"},{t:"ideas",v:["ideas","idea"]},{t:"during"},{t:"limited"},{t:"time"}],
   accept:["difficulties of drawing out creative musical ideas during limited time"],
@@ -713,6 +717,7 @@ const CH2W=[
       "★ difficulties of drawing out creative musical ideas during limited time."]},
 
  {ko:"글의 제목을 <보기>로 완성하시오. (뇌가 운동감각적 움직임을 내재화하기 위해 작동하는 방식)", tag:"의문사 how + 주어 + 동사 수일치",
+  passage:`In practicing a complex movement such as a golf swing, we experiment with different grips, positions and swing movements, analyzing each in terms of the results it yields. This is a conscious, left-brain process. Once we identify those elements of the swing that produce the desired results, we rehearse them over and over again to record them permanently in "muscle memory." This internalization transfers the swing from a consciously controlled left-brain function to a more intuitive, automatic right-brain function.`,
   cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 한 단어를 변형","어법·철자 오류는 오답"],
   bank:[{t:"how"},{t:"working",v:["working","works","work","worked"]},{t:"to"},{t:"internalize"},{t:"movements",v:["movements","movement"]},{t:"the brain"},{t:"kinesthetic"}],
   accept:["how the brain works to internalize kinesthetic movements"],
@@ -727,7 +732,8 @@ let ch2ans={}, ch2graded=false, ch2rendered=false;
 const ch2esc=s=>(s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function ch2norm(s){return (s||"").toLowerCase().replace(/[’']/g,"").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();}
 
-function ch2Start(){ if(!ch2rendered){ch2Render();ch2rendered=true;} show('ch2'); try{document.getElementById('screen-ch2').scrollTop=0;}catch(e){} }
+function ch2shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+function ch2Start(){ if(!ch2rendered){ CH2W.forEach(w=>ch2shuffle(w.bank)); ch2Render(); ch2rendered=true; } show('ch2'); try{document.getElementById('screen-ch2').scrollTop=0;}catch(e){} }
 function ch2Submit(){ if(ch2graded)return; showPassword(); }
 
 function ch2Render(){
@@ -751,6 +757,7 @@ function ch2mcq(it,i){
 function ch2write(it,i){
   const id="w"+i; const n=CH2G.length+i+1;
   let body=`<div class="ch2-ko">${ch2esc(it.ko)}</div>`;
+  if(it.passage)body+=`<div class="ch2-passage">${it.passage}</div>`;
   if(it.cond)body+=`<div class="ch2-cond">조건 · ${it.cond.map(ch2esc).join(" / ")}</div>`;
   const toks=it.bank.map((b,k)=>`<span class="ch2-tok" data-k="${k}" onclick="ch2place('${id}',${k})">${ch2esc(b.t)}</span>`).join("");
   body+=`<div class="ch2-bank" id="${id}bank">${toks}</div><div class="ch2-line" id="${id}line"></div>
@@ -843,7 +850,7 @@ function ch2Grade(){
     <button class="s-reset" onclick="ch2Reset()">↺ 새 학생 / 처음부터</button>`;
   sm.classList.add('show');
   const bar=document.querySelector('.ch2-prog'); if(bar)bar.innerHTML=`<b>${c2}/${c2max}</b> 정답 · 아래 해설을 확인하세요`;
-  const sb=document.getElementById('ch2-submitBtn'); if(sb){sb.textContent="채점 완료";sb.disabled=true;}
+  const sb=document.getElementById('ch2-submitBtn'); if(sb){sb.textContent="↺ 새 학생 / 처음부터";sb.disabled=false;sb.onclick=ch2Reset;}
   try{document.getElementById('screen-ch2').scrollTop=0;}catch(e){}
   sm.scrollIntoView({behavior:'smooth',block:'center'});
 }
