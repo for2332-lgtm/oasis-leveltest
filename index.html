@@ -128,7 +128,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .ch2-qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
 .ch2-qnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
 .ch2-qask{font-weight:700;color:var(--ink);font-size:15px;padding-top:3px}
-.ch2-passage{background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:12px 13px;margin:8px 0 12px;font-size:14.5px;line-height:2.05;color:var(--ink2)}
+.ch2-passage{background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:12px 13px;margin:8px 0 12px;font-size:14.5px;line-height:2.05;color:var(--ink2);text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.ch2-preplbl{font-size:12.5px;color:var(--gold);font-weight:700;margin:10px 2px 4px}
+.ch2-bank.ch2-prep{margin-top:2px}
 .ch2-mk{font-size:.72em;font-weight:700;color:var(--gold);vertical-align:.34em;margin:0 1px}
 .ch2-blank{color:var(--gold);font-weight:700;letter-spacing:.5px}
 .ch2-ul{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold2);font-weight:600;color:var(--ink)}
@@ -688,13 +690,13 @@ const CH2G=[
 const CH2W=[
  {ko:"밑줄 친 thinking about it this way가 의미하는 바를 <보기>로 쓰시오.", tag:"regard A as B / 전치사구",
   passage:`Have you heard someone say, "He has no one to blame but himself" for some problem? Although individual behavior can contribute to social problems, our individual experiences are often largely beyond our own control. If a person sinks into debt because of overspending or credit card abuse, other people often consider the problem to be the result of the individual's personal failings. However, <u class="ch2-ul">thinking about it this way</u> overlooks debt among people in low-income brackets who have no other way than debt to acquire basic necessities of life.`,
-  cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 반드시 한 단어(as)를 추가"],
-  bank:[{t:"regarding",v:["regarding","regarding as"]},{t:"a person's debt",v:["a person's debt","a person's debt as"]},{t:"the outcome of",v:["the outcome of","the outcome of as"]},{t:"private",v:["private","private as"]},{t:"failure"}],
+  cond:["<보기> 어구를 모두 한 번씩 배열","전치사 1개를 골라 알맞은 자리에 넣으시오 (regard A as B)"],
+  bank:[{t:"regarding"},{t:"a person's debt"},{t:"the outcome of"},{t:"private"},{t:"failure"},{t:"as",prep:true},{t:"to",prep:true},{t:"in",prep:true},{t:"of",prep:true},{t:"for",prep:true}],
   accept:["regarding a person's debt as the outcome of private failure"],
   answer:"regarding a person's debt as the outcome of private failure",
-  ex:["'A를 B로 여기다'는 regard A as B. 빠진 as를 추가해야 한다.",
+  ex:["'A를 B로 여기다'는 regard A as B. 전치사 as를 골라 'a person's debt'와 'the outcome of' 사이에 넣는다.",
       "regarding + a person's debt + as + the outcome of + private + failure.",
-      "★ 'a person's debt'를 꾸욱 눌러 'a person's debt as'로 바꿔 as를 넣는다."]},
+      "★ to / in / of / for가 아니라 as. regard A as B 구조를 아는지 묻는 문항이다."]},
 
  {ko:"빈칸을 <보기>로 완성하시오. (사람들은 과일 맛 음료를 정확히 식별하기 어려워한다)", tag:"find + it(가목적어) + 형용사 + to부정사",
   passage:`Although it is obvious that part of our assessment of food is its visual appearance, it is perhaps surprising how visual input can override taste and smell. <b class="ch2-blank">______________</b> if the colour is wrong, for instance an orange drink that is coloured green. One study of Bordeaux University students of wine revealed that they chose tasting notes appropriate for red wines, such as 'prune and chocolate', when they were given white wine coloured with a red dye.`,
@@ -740,7 +742,7 @@ function ch2Render(){
   const q=document.getElementById('ch2-quiz'); let h='';
   h+='<div class="ch2-sectitle">어법 Grammar</div><div class="ch2-secdesc">8문항 · 밑줄 중 어법상 틀린 것을 고르세요 (2개 고르는 문항 주의)</div>';
   CH2G.forEach((it,i)=>{h+=ch2mcq(it,i);});
-  h+='<div class="ch2-sectitle">서술형 Writing</div><div class="ch2-secdesc"><b>①</b> 단어를 탭하면 아래 칸에 놓여요. &nbsp;<b>②</b> <b>놓인 단어를 2초 꾹</b> 누르면 형태를 바꾸거나 단어를 추가할 수 있어요.</div>';
+  h+='<div class="ch2-sectitle">서술형 Writing</div><div class="ch2-secdesc"><b>①</b> 단어를 탭하면 아래 칸에 놓여요. &nbsp;<b>②</b> 모양을 바꿔야 하면 <b>놓인 단어를 2초 꾹</b> 누르세요.</div>';
   CH2W.forEach((it,i)=>{h+=ch2write(it,i);});
   q.innerHTML=h;
   CH2W.forEach((it,i)=>{ ch2ans["w"+i]=ch2ans["w"+i]||[]; ch2renderArr("w"+i,it); });
@@ -751,17 +753,21 @@ function ch2mcq(it,i){
   const id="cg"+i;
   const o=it.opts.map((t,k)=>`<div class="ch2-opt" data-k="${k}" onclick="ch2pick('${id}',${k},${it.multi?1:0})"><span class="omk">${k+1}</span><span>${t}</span></div>`).join("");
   return `<div class="ch2-card" id="${id}"><div class="ch2-qhead"><div class="ch2-qnum">${i+1}</div><div class="ch2-qask">${it.ask}</div></div>
-    <div class="ch2-passage">${it.passage}</div>
+    <div class="ch2-passage" lang="en">${it.passage}</div>
     <div class="ch2-opts">${o}</div><div class="ch2-expl" id="${id}x"></div></div>`;
 }
 function ch2write(it,i){
   const id="w"+i; const n=CH2G.length+i+1;
   let body=`<div class="ch2-ko">${ch2esc(it.ko)}</div>`;
-  if(it.passage)body+=`<div class="ch2-passage">${it.passage}</div>`;
+  if(it.passage)body+=`<div class="ch2-passage" lang="en">${it.passage}</div>`;
   if(it.cond)body+=`<div class="ch2-cond">조건 · ${it.cond.map(ch2esc).join(" / ")}</div>`;
-  const toks=it.bank.map((b,k)=>`<span class="ch2-tok" data-k="${k}" onclick="ch2place('${id}',${k})">${ch2esc(b.t)}</span>`).join("");
-  body+=`<div class="ch2-bank" id="${id}bank">${toks}</div><div class="ch2-line" id="${id}line"></div>
-    <div class="ch2-hold">💡 <b>아래 칸에 놓인 단어</b>를 2초 꾹 누르면 형태를 바꾸거나 (필요시) 단어를 추가할 수 있어요.</div>
+  const chip=(b,k)=>`<span class="ch2-tok" data-k="${k}" onclick="ch2place('${id}',${k})">${ch2esc(b.t)}</span>`;
+  const normalToks=it.bank.map((b,k)=>b.prep?'':chip(b,k)).join("");
+  const prepToks=it.bank.map((b,k)=>b.prep?chip(b,k):'').join("");
+  body+=`<div class="ch2-bank" id="${id}bank">${normalToks}</div>`;
+  if(prepToks.replace(/\s/g,''))body+=`<div class="ch2-preplbl">➕ 전치사 1개를 골라 넣으세요</div><div class="ch2-bank ch2-prep">${prepToks}</div>`;
+  body+=`<div class="ch2-line" id="${id}line"></div>
+    <div class="ch2-hold">💡 <b>아래 칸에 놓인 단어</b>를 2초 꾹 누르면 알맞은 형태로 바꿀 수 있어요.</div>
     <div class="ch2-mini"><button onclick="ch2clear('${id}')">↺ 지우기</button></div>
     <div class="ch2-ans" id="${id}ans"><span class="lbl">모범답안</span>${ch2esc(it.answer)}</div>`;
   return `<div class="ch2-card" id="${id}"><div class="ch2-qhead"><div class="ch2-qnum">${n}</div><div class="ch2-qask">&lt;보기&gt;의 단어를 배열하시오</div></div>${body}<div class="ch2-expl" id="${id}x"></div></div>`;
@@ -784,7 +790,7 @@ function ch2renderArr(id,it){
   const cur=ch2ans[id]||[]; const line=document.getElementById(id+"line");
   line.innerHTML=cur.map((p,pos)=>{const b=it.bank[p.k];const ch=(b.v&&p.f!==b.t)?' changed':'';return `<span class="ch2-placed${ch}" data-pos="${pos}">${ch2esc(p.f)}</span>`;}).join("");
   line.querySelectorAll('.ch2-placed').forEach(el=>ch2bind(id,el));
-  document.querySelectorAll(`#${id}bank .ch2-tok`).forEach(t=>t.classList.toggle('used',cur.some(p=>p.k===+t.dataset.k)));
+  document.querySelectorAll(`#${id} .ch2-tok`).forEach(t=>t.classList.toggle('used',cur.some(p=>p.k===+t.dataset.k)));
 }
 let CH2PINCH=false;
 document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)CH2PINCH=true;},{passive:true});
@@ -815,7 +821,7 @@ function ch2applyT(v){if(!CH2TCTX)return;const {id,pos}=CH2TCTX;ch2ans[id][pos].
 function ch2closeT(){document.getElementById('ch2-tmenu').classList.remove('show');document.getElementById('ch2-tovl').classList.remove('show');CH2TCTX=null;}
 function ch2clear(id){if(ch2graded)return;ch2ans[id]=[];ch2renderArr(id,CH2W[+id.slice(1)]);ch2updProg();}
 function ch2toast(m){const t=document.getElementById('ch2-toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1600);}
-function ch2updProg(){let d=0;CH2G.forEach((it,i)=>{const n=(ch2ans["cg"+i]||[]).length;if(n>=(it.multi?2:1))d++;});CH2W.forEach((it,i)=>{if((ch2ans["w"+i]||[]).length>=it.bank.length)d++;});document.getElementById('ch2-done').textContent=d;}
+function ch2updProg(){let d=0;CH2G.forEach((it,i)=>{const n=(ch2ans["cg"+i]||[]).length;if(n>=(it.multi?2:1))d++;});CH2W.forEach((it,i)=>{const need=it.bank.filter(b=>!b.prep).length;const got=(ch2ans["w"+i]||[]).filter(p=>!it.bank[p.k].prep).length;if(got>=need)d++;});document.getElementById('ch2-done').textContent=d;}
 function ch2arrStr(id){return (ch2ans[id]||[]).map(p=>p.f).join(" ");}
 function ch2verdict(ok){return `<div class="ch2-verdict ${ok?'ch2-v-ok':'ch2-v-no'}">${ok?'○ 정답':'✕ 오답'}</div>`;}
 function ch2star(p){return ch2esc(p).replace(/★/g,'<span class="ch2-star">★</span>');}
