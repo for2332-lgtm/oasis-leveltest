@@ -114,6 +114,79 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shake{animation:shake .3s ease}
+/* ===== CHAPTER 2 (어법·서술형) ===== */
+#screen-ch2{display:none}
+#screen-ch2.active{display:block;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 110px}
+.ch2-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.ch2-top{text-align:center;padding:30px 16px 10px}
+.ch2-badge{font-family:'Noto Serif KR',serif;font-size:11px;letter-spacing:4px;color:var(--gold)}
+.ch2-ttl{font-family:'DM Serif Display',serif;font-size:28px;color:var(--ink);margin:4px 0 2px}
+.ch2-sub{color:var(--ink3);font-size:13px}
+.ch2-sectitle{font-family:'Noto Serif KR',serif;font-weight:700;color:var(--ink);font-size:18px;margin:24px 4px 2px;padding-top:12px;border-top:1px solid var(--border)}
+.ch2-secdesc{color:var(--ink3);font-size:12.5px;margin:4px 4px 8px;line-height:1.7}
+.ch2-card{background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:16px 16px 14px;margin:12px 0;box-shadow:0 1px 3px var(--shadow)}
+.ch2-qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.ch2-qnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.ch2-qask{font-weight:700;color:var(--ink);font-size:15px;padding-top:3px}
+.ch2-passage{background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:12px 13px;margin:8px 0 12px;font-size:14.5px;line-height:2.05;color:var(--ink2)}
+.ch2-mk{display:inline-block;min-width:16px;height:16px;line-height:15px;text-align:center;font-size:12px;font-weight:700;color:var(--gold);margin-right:1px;vertical-align:baseline}
+.ch2-ul{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold2);font-weight:600;color:var(--ink)}
+.ch2-opts{display:flex;flex-direction:column;gap:7px}
+.ch2-opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--border);border-radius:3px;cursor:pointer;background:var(--paper);font-size:15px;color:var(--ink2)}
+.ch2-opt .omk{flex:none;width:23px;height:23px;border-radius:50%;border:1.3px solid var(--border);color:var(--ink3);font-size:12.5px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ch2-opt.sel{border-color:var(--gold);background:var(--gold-light)}
+.ch2-opt.sel .omk{background:var(--gold);color:#fff;border-color:var(--gold)}
+.ch2-graded .ch2-opt{cursor:default}
+.ch2-opt.correct{border-color:var(--teal);background:rgba(26,122,110,.08)}
+.ch2-opt.correct .omk{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ch2-opt.wrong{border-color:var(--red);background:rgba(176,58,46,.07)}
+.ch2-opt.wrong .omk{background:var(--red);color:#fff;border-color:var(--red)}
+.ch2-expl{display:none;margin-top:11px;border-top:1px dashed var(--border);padding-top:10px;font-size:13px;color:var(--ink2);line-height:1.85}
+.ch2-graded .ch2-expl{display:block}
+.ch2-verdict{font-weight:700;margin-bottom:5px}
+.ch2-v-ok{color:var(--teal)} .ch2-v-no{color:var(--red)}
+.ch2-tag{display:inline-block;background:var(--ink);color:#fff;border-radius:3px;padding:1px 8px;font-size:11px;margin-bottom:5px}
+.ch2-expl p{margin:4px 0}
+.ch2-star{color:var(--gold);font-weight:700}
+.ch2-ko{font-weight:700;color:var(--ink);margin:2px 0 8px;font-size:15px}
+.ch2-cond{font-size:12.5px;color:var(--ink3);background:var(--bg);border-radius:3px;padding:6px 10px;margin:6px 0}
+.ch2-bank{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ch2-tok{padding:7px 12px;border:1px solid var(--gold2);border-radius:3px;background:var(--paper);cursor:pointer;font-size:15px;color:var(--ink2);user-select:none}
+.ch2-tok.used{opacity:.3;pointer-events:none}
+.ch2-line{min-height:48px;border:1px dashed var(--gold2);border-radius:3px;padding:9px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:var(--bg)}
+.ch2-line:empty::before{content:"↓ 위 단어를 탭하면 여기에 놓여요";color:#B9A878;font-size:12px}
+.ch2-placed{padding:6px 11px;border:1px solid var(--gold);border-radius:3px;background:var(--paper);font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;user-select:none;touch-action:none}
+.ch2-placed.changed{background:var(--gold-light)}
+.ch2-hold{font-size:12px;color:var(--gold);margin:8px 2px 0;background:var(--gold-light);border-radius:3px;padding:6px 10px;line-height:1.6}
+.ch2-mini{margin-top:9px}
+.ch2-mini button{font-size:12.5px;border:1px solid var(--border);background:var(--paper);color:var(--gold);border-radius:3px;padding:6px 11px;cursor:pointer}
+.ch2-ans{margin-top:11px;font-weight:600;font-size:14.5px;color:var(--ink);background:rgba(26,122,110,.08);border:1px solid rgba(26,122,110,.3);border-radius:3px;padding:8px 11px;display:none}
+.ch2-graded .ch2-ans{display:block}
+.ch2-ans .lbl{font-size:11px;color:var(--teal);font-weight:700;display:block;margin-bottom:2px}
+.ch2-tovl{position:fixed;inset:0;z-index:59;display:none}.ch2-tovl.show{display:block}
+.ch2-tmenu{position:fixed;z-index:60;background:var(--paper);border:1px solid var(--gold);border-radius:4px;box-shadow:0 8px 24px var(--shadow);padding:8px;display:none;max-width:280px}
+.ch2-tmenu.show{display:block}
+.ch2-tt{font-size:11px;color:var(--gold);font-weight:700;margin:0 4px 6px}
+.ch2-vwrap{display:flex;flex-wrap:wrap;gap:6px}
+.ch2-v{padding:6px 11px;border:1px solid var(--border);border-radius:3px;background:var(--paper);cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ink2)}
+.ch2-v.cur{border-color:var(--gold);background:var(--gold-light)}
+.ch2-rm{margin-top:8px;width:100%;border:1px solid rgba(176,58,46,.3);background:rgba(176,58,46,.06);color:var(--red);border-radius:3px;padding:6px;font-size:12px;cursor:pointer}
+.ch2-bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--border);padding:11px 16px calc(11px + env(safe-area-inset-bottom));z-index:30}
+.ch2-bar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.ch2-prog{flex:1;font-size:12.5px;color:var(--ink3)}.ch2-prog b{color:var(--gold)}
+.ch2-submit{font-weight:700;border:none;border-radius:3px;padding:11px 20px;font-size:14.5px;cursor:pointer;background:var(--gold);color:#fff}
+.ch2-submit:disabled{opacity:.5}
+.ch2-summary{display:none;background:var(--paper);border:1px solid var(--gold);border-radius:4px;padding:22px 18px;margin:14px 0;text-align:center}
+.ch2-summary.show{display:block}
+.ch2-summary .s-ttl{font-family:'DM Serif Display',serif;font-size:23px;color:var(--ink)}
+.ch2-summary .s-nm{color:var(--ink3);font-size:13px;margin-top:4px}
+.ch2-summary .s-lbl{color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:700;margin-top:14px}
+.ch2-summary .s-big{font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold);margin-top:2px}
+.ch2-summary .s-line{color:var(--ink2);font-size:14px;margin-top:8px}
+.ch2-summary .s-reset{margin-top:18px;border:1px solid var(--border);background:var(--bg);color:var(--ink2);border-radius:3px;padding:10px 22px;font-size:13px;cursor:pointer}
+.ch2-toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88%;text-align:center}
+.ch2-toast.show{opacity:.95}
+
 </style>
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
@@ -166,6 +239,28 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
       <div id="options" class="options"></div>
     </div>
   </div>
+</div>
+
+<!-- CHAPTER 2 : 어법 + 서술형 -->
+<div id="screen-ch2" class="screen">
+  <div class="ch2-wrap">
+    <div class="ch2-top">
+      <div class="ch2-badge">CHAPTER 2</div>
+      <div class="ch2-ttl">Grammar · Writing</div>
+      <div class="ch2-sub">어법 8문항 + 서술형 4문항 · 자동 채점</div>
+    </div>
+    <div id="ch2-summary" class="ch2-summary"></div>
+    <div id="ch2-quiz"></div>
+  </div>
+  <div class="ch2-bar">
+    <div class="ch2-bar-in">
+      <div class="ch2-prog">진행 <b><span id="ch2-done">0</span>/<span id="ch2-total">0</span></b> · 다 풀면 선생님께 제출하세요</div>
+      <button class="ch2-submit" id="ch2-submitBtn" onclick="ch2Submit()">제출 / 채점</button>
+    </div>
+  </div>
+  <div class="ch2-tovl" id="ch2-tovl" onclick="ch2closeT()"></div>
+  <div class="ch2-tmenu" id="ch2-tmenu"><div class="ch2-tt">알맞은 형태로 바꾸거나 단어를 추가하세요</div><div class="ch2-vwrap" id="ch2-tvwrap"></div><button class="ch2-rm" id="ch2-trm">이 단어 빼기</button></div>
+  <div class="ch2-toast" id="ch2-toast"></div>
 </div>
 
 <!-- PASSWORD -->
@@ -372,7 +467,7 @@ function pick(i){
     document.getElementById('question-card').classList.add('fade');
     setTimeout(()=>{
       if(cur+1 < Q.length){ cur++; render(); }
-      else { showPassword(); }
+      else { ch2Start(); }
     },220);
   },480);
 }
@@ -389,7 +484,7 @@ function pwIn(n){
   updateDots();
   if(pwVal.length===4){
     if(pwVal===PW){
-      setTimeout(()=>showResult(), 300);
+      setTimeout(()=>{ show('ch2'); ch2Grade(); }, 300);
     } else {
       const dots=document.getElementById('pw-dots');
       dots.classList.add('shake');
@@ -529,6 +624,231 @@ function restart(){
   ni.value=''; bs.disabled=true;
   show('intro');
 }
+
+/* ================= CHAPTER 2 : 어법 + 서술형 ================= */
+const CH2G=[
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+  passage:`Many of us live our lives without examining why we habitually do what we do and think what we think. Why do we spend so much of each day <b class="ch2-mk">①</b><u class="ch2-ul">working</u>? Why do we save up our money? If <b class="ch2-mk">②</b><u class="ch2-ul">being pressed</u> to answer such questions, we may respond by saying "because that's what people like us do." But there is nothing natural, necessary, or inevitable about any of these things; instead, we behave like this <b class="ch2-mk">③</b><u class="ch2-ul">because of</u> the culture we belong to compels us to. The culture that we inhabit shapes <b class="ch2-mk">④</b><u class="ch2-ul">how</u> we think, feel, and act in the most pervasive ways. It is not in spite of our culture that we are who we are, but <b class="ch2-mk">⑤</b><u class="ch2-ul">absolutely due to it</u>.`,
+  opts:["① working","② being pressed","③ because of","④ how","⑤ absolutely due to it"], ans:[2], tag:"접속사 because vs 전치사구 because of",
+  ex:["③ because of → because: 뒤에 'the culture (we belong to) compels us to'라는 완전한 절(주어 the culture + 동사 compels)이 오므로 전치사구 because of가 아니라 접속사 because를 써야 한다.",
+      "★ because(접속사) + 주어+동사 / because of(전치사구) + 명사(구).",
+      "① each day working(분사), ② If (being) pressed(분사구문), ④ 관계부사 how, ⑤ due to it 모두 적절."]},
+
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것만을 모두 고른 것은?",
+  passage:`No one likes to think they're average, least of all below average. When <b class="ch2-mk">ⓐ</b><u class="ch2-ul">asked</u> by psychologists, most people rate themselves above average on all manner of measures including intelligence, looks, health, and so on. Self-control is no different: people consistently overestimate their ability to control <b class="ch2-mk">ⓑ</b><u class="ch2-ul">themselves</u>. This over-confidence in self-control can lead people to assume they'll be able to control themselves in situations <b class="ch2-mk">ⓒ</b><u class="ch2-ul">which</u>, it turns out, they can't. This is why <b class="ch2-mk">ⓓ</b><u class="ch2-ul">trying</u> to stop an unwanted habit can be an extremely frustrating task. Over the days and weeks from our resolution to change, we start to notice <b class="ch2-mk">ⓔ</b><u class="ch2-ul">them</u> popping up again and again.`,
+  opts:["ⓐ, ⓓ","ⓒ, ⓔ","ⓐ, ⓑ, ⓓ","ⓑ, ⓒ, ⓔ","ⓒ, ⓓ, ⓔ"], ans:[1], tag:"관계대명사 / 지시대명사 수일치",
+  ex:["ⓒ which → in which: 뒤 'they can't (control themselves in them)'이 완전한 절이므로 '전치사+관계대명사' in which가 맞다.",
+      "ⓔ them → it: 앞의 단수 명사 'an unwanted habit(하나의 습관)'을 가리키므로 단수 it.",
+      "ⓐ when (being) asked 분사구문, ⓑ 재귀대명사 themselves, ⓓ 주어로 쓰인 동명사 trying 모두 적절."]},
+
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 어색한 것을 2개 고르시오.", multi:true,
+  passage:`If you apply all your extra money to paying off debt without saving for the things that are guaranteed <b class="ch2-mk">ⓐ</b><u class="ch2-ul">to happen</u>, you will feel like you've failed when something does occur. You will end up <b class="ch2-mk">ⓑ</b><u class="ch2-ul">going</u> further into debt. You'll feel <b class="ch2-mk">ⓒ</b><u class="ch2-ul">frustrating</u> that you have been working so hard to pay things off and yet you just added more debt to your life. On the other hand, if you are saving for auto repairs, you will feel proud <b class="ch2-mk">ⓓ</b><u class="ch2-ul">which</u> you planned for the auto repair. You will have cash to pay for it, <b class="ch2-mk">ⓔ</b><u class="ch2-ul">uninterrupted</u> and on schedule.`,
+  opts:["ⓐ","ⓑ","ⓒ","ⓓ","ⓔ"], ans:[2,3], tag:"감정분사 / 접속사 that",
+  ex:["ⓒ frustrating → frustrated: 주어(you)가 감정을 '느끼는' 대상이므로 과거분사 frustrated.",
+      "ⓓ which → that: 뒤 'you planned for the auto repair'가 완전한 절이므로 관계대명사 which 불가. 감정의 원인을 나타내는 접속사 that.",
+      "ⓐ be guaranteed to happen, ⓑ end up -ing, ⓔ 분사(uninterrupted) 모두 적절."]},
+
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 어색한 것을 2개 고르시오.", multi:true,
+  passage:`<b class="ch2-mk">ⓐ</b><u class="ch2-ul">Introducing</u> recovery in all aspects of my life has transformed my overall experience. In four or five intensive sessions, each <b class="ch2-mk">ⓑ</b><u class="ch2-ul">followed</u> by at least fifteen minutes of recovery, I get just about as much done as I did previously in a twelve-hour marathon day. Taking one full day off every week makes me more <b class="ch2-mk">ⓒ</b><u class="ch2-ul">productively</u> overall rather than less so. Today, like a sprinter, I get as much work <b class="ch2-mk">ⓓ</b><u class="ch2-ul">done</u> as I did formerly. I spend more time with my family and friends, and when I <b class="ch2-mk">ⓔ</b><u class="ch2-ul">am</u>, I am more present.`,
+  opts:["ⓐ","ⓑ","ⓒ","ⓓ","ⓔ"], ans:[2,4], tag:"5형식 보어 형용사 / 대동사",
+  ex:["ⓒ productively → productive: makes me more ( )에서 make는 5형식, 목적격 보어 자리에는 부사가 아닌 형용사.",
+      "ⓔ am → do: 앞의 일반동사 spend의 반복을 받는 대동사는 do(does/did). be동사 am으로 받을 수 없다.",
+      "ⓐ 동명사 주어 Introducing, ⓑ each (being) followed 분사구, ⓓ get+O+p.p.(done) 모두 적절."]},
+
+ {ask:"다음 글의 ⓐ~ⓕ 중 어법상 어색한 것을 있는 대로 고른 것은?",
+  passage:`Although instances occur <b class="ch2-mk">ⓐ</b><u class="ch2-ul">which</u> partners start their relationship by telling everything about themselves to each other, such instances are rare. In most cases, the amount of disclosure <b class="ch2-mk">ⓑ</b><u class="ch2-ul">increases</u> over time. We begin relationships by revealing <b class="ch2-mk">ⓒ</b><u class="ch2-ul">relatively</u> little about ourselves. Then if our first bits of self-disclosure well <b class="ch2-mk">ⓓ</b><u class="ch2-ul">receive</u> and bring on similar responses, we reveal more. It would usually be a mistake <b class="ch2-mk">ⓔ</b><u class="ch2-ul">to assume</u> that the way to build a strong relationship would be to reveal the most private details. Such baring of your soul would be likely to scare partners away rather than <b class="ch2-mk">ⓕ</b><u class="ch2-ul">bring</u> them closer.`,
+  opts:["ⓐ, ⓒ, ⓓ","ⓐ, ⓓ","ⓑ, ⓓ","ⓑ, ⓓ, ⓕ","ⓔ, ⓕ"], ans:[1], tag:"관계부사(전치사+관계대명사) / 태",
+  ex:["ⓐ which → in which: 뒤 'partners start ... each other'가 완전한 절이고 시간/상황을 나타내므로 in which(= where).",
+      "ⓓ receive → are received: 자기 노출이 '잘 받아들여지는' 것이므로 수동태 are received.",
+      "ⓑ 주어 the amount가 단수라 increases, ⓒ 부사 relatively, ⓔ 진주어 to assume, ⓕ rather than + 동사원형 bring 모두 적절."]},
+
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것을 바르게 짝지은 것은?",
+  passage:`The title of Thomas Friedman's book, The World Is Flat, was based on the belief that globalization would bring us closer together. When <b class="ch2-mk">ⓐ</b><u class="ch2-ul">faced</u> with perceived threats, people cling more <b class="ch2-mk">ⓑ</b><u class="ch2-ul">tight</u> to their groups. One founder of a famous social media company believed social media would unite us. In some respects it has, but it has given voice to new cyber tribes, some of <b class="ch2-mk">ⓒ</b><u class="ch2-ul">whom</u> spend their time spreading blame and division. There seem now to be as many tribes, and <b class="ch2-mk">ⓓ</b><u class="ch2-ul">as much</u> conflict between them, as there have ever been. Is it possible for these tribes to coexist in a world where the concept of "us and them" <b class="ch2-mk">ⓔ</b><u class="ch2-ul">remain</u>?`,
+  opts:["ⓐ, ⓓ","ⓑ, ⓒ","ⓑ, ⓔ","ⓒ, ⓓ","ⓓ, ⓔ"], ans:[2], tag:"부사 / 주어 동사 수일치",
+  ex:["ⓑ tight → tightly: 동사 cling을 꾸미므로 부사 tightly.",
+      "ⓔ remain → remains: 주어가 'the concept(단수)'이므로 remains.",
+      "ⓐ when (being) faced 분사구문, ⓒ some of whom(사람), ⓓ as much + 불가산명사 conflict 모두 적절."]},
+
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것을 2개 고르시오.", multi:true,
+  passage:`Elsie Inglis, the second daughter of John Inglis, <b class="ch2-mk">①</b><u class="ch2-ul">was born</u> in India in 1864. She had the good fortune to have parents who considered the education of a daughter as <b class="ch2-mk">②</b><u class="ch2-ul">important</u> as that of a son. With the support of her father, she began to train as a doctor. She founded a hospital for women in Edinburgh in which the staff <b class="ch2-mk">③</b><u class="ch2-ul">was consisted</u> only of women. The outbreak of the First World War turned her attention to <b class="ch2-mk">④</b><u class="ch2-ul">helping</u> the troops. Inglis became ill in Russia and was forced to return to Britain, <b class="ch2-mk">⑤</b><u class="ch2-ul">there</u> she died in 1917.`,
+  opts:["① was born","② important","③ was consisted","④ helping","⑤ there"], ans:[2,4], tag:"자동사 수동 불가 / 관계부사 where",
+  ex:["③ was consisted → consisted: consist of는 수동태로 쓸 수 없는 자동사. the staff consisted only of women.",
+      "⑤ there → where: 뒤 'she died in 1917'이 완전한 절이고 장소(Britain)를 선행사로 하므로 관계부사 where.",
+      "① bear-bore-born 수동 be born, ② as + 형용사(important) + as 원급, ④ turn A to + 동명사(helping) 모두 적절."]},
+
+ {ask:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것을 2개 고르시오.", multi:true,
+  passage:`On college campuses, some animals are helping students in need. With many students <b class="ch2-mk">①</b><u class="ch2-ul">reporting</u> depression and anxiety, school officials arrange pet therapy events. These are not service animals <b class="ch2-mk">②</b><u class="ch2-ul">training</u> to help people with disabilities; most are the pets of volunteers. Their visits are <b class="ch2-mk">③</b><u class="ch2-ul">obvious</u> beneficial. Petting a dog can help lower blood pressure and ease depression. And pets help decrease stress by lowering levels of the stress hormone and <b class="ch2-mk">④</b><u class="ch2-ul">increasing</u> levels of the love hormone. "What we need to do is <b class="ch2-mk">⑤</b><u class="ch2-ul">help</u> students to be healthier," said one expert.`,
+  opts:["① reporting","② training","③ obvious","④ increasing","⑤ help"], ans:[1,2], tag:"분사(능동/수동) / 부사",
+  ex:["② training → trained: 동물이 '훈련받는' 대상이므로 과거분사 trained(뒤에 목적어 없음).",
+      "③ obvious → obviously: 형용사 beneficial을 꾸미므로 부사 obviously.",
+      "① students가 직접 '호소하는' 능동이므로 reporting, ④ lowering과 병렬 increasing, ⑤ 보어 자리의 to부정사에서 to 생략형 help(현대영어 허용) 모두 적절."]},
+];
+
+const CH2W=[
+ {ko:"밑줄 친 thinking about it this way가 의미하는 바를 <보기>로 쓰시오.", tag:"regard A as B / 전치사구",
+  cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 반드시 한 단어(as)를 추가"],
+  bank:[{t:"regarding",v:["regarding","regarding as"]},{t:"a person's debt",v:["a person's debt","a person's debt as"]},{t:"the outcome of",v:["the outcome of","the outcome of as"]},{t:"private",v:["private","private as"]},{t:"failure"}],
+  accept:["regarding a person's debt as the outcome of private failure"],
+  answer:"regarding a person's debt as the outcome of private failure",
+  ex:["'A를 B로 여기다'는 regard A as B. 빠진 as를 추가해야 한다.",
+      "regarding + a person's debt + as + the outcome of + private + failure.",
+      "★ 'a person's debt'를 꾸욱 눌러 'a person's debt as'로 바꿔 as를 넣는다."]},
+
+ {ko:"빈칸을 <보기>로 완성하시오. (사람들은 과일 맛 음료를 정확히 식별하기 어려워한다)", tag:"find + it(가목적어) + 형용사 + to부정사",
+  cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 반드시 한 단어만 변형"],
+  bank:[{t:"people",v:["people","person"]},{t:"find",v:["find","finds","found"]},{t:"it"},{t:"difficultly",v:["difficultly","difficult","difficulty"]},{t:"to"},{t:"correctly identify",v:["correctly identify","correctly identifies","correctly identifying"]},{t:"fruit-flavoured"},{t:"drinks",v:["drinks","drink"]}],
+  accept:["people find it difficult to correctly identify fruit-flavoured drinks"],
+  answer:"people find it difficult to correctly identify fruit-flavoured drinks",
+  ex:["find + it(가목적어) + 형용사 + to부정사(진목적어). 부사 difficultly가 아니라 형용사 difficult.",
+      "difficultly를 꾸욱 눌러 difficult로. → people find it difficult to correctly identify fruit-flavoured drinks.",
+      "★ it은 가목적어, 진짜 목적어는 to correctly identify ~ 이다."]},
+
+ {ko:"글의 주제를 <보기>로 완성하시오. (제한된 시간에 창의적인 음악적 아이디어를 끌어내는 것의 어려움)", tag:"of + 동명사 / 형용사 변형",
+  cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 두 단어를 변형","어법·철자 오류는 오답"],
+  bank:[{t:"difficulties"},{t:"of"},{t:"draw out",v:["draw out","drawing out","draws out","drew out"]},{t:"create",v:["create","creative","creating","creation"]},{t:"musical"},{t:"ideas",v:["ideas","idea"]},{t:"during"},{t:"limited"},{t:"time"}],
+  accept:["difficulties of drawing out creative musical ideas during limited time"],
+  answer:"difficulties of drawing out creative musical ideas during limited time",
+  ex:["전치사 of 뒤에는 동명사(drawing out), 명사 ideas를 꾸미는 형용사 creative.",
+      "draw out→drawing out, create→creative 두 단어를 변형.",
+      "★ difficulties of drawing out creative musical ideas during limited time."]},
+
+ {ko:"글의 제목을 <보기>로 완성하시오. (뇌가 운동감각적 움직임을 내재화하기 위해 작동하는 방식)", tag:"의문사 how + 주어 + 동사 수일치",
+  cond:["<보기>의 단어는 모두 한 번씩","어법에 맞게 한 단어를 변형","어법·철자 오류는 오답"],
+  bank:[{t:"how"},{t:"working",v:["working","works","work","worked"]},{t:"to"},{t:"internalize"},{t:"movements",v:["movements","movement"]},{t:"the brain"},{t:"kinesthetic"}],
+  accept:["how the brain works to internalize kinesthetic movements"],
+  answer:"how the brain works to internalize kinesthetic movements",
+  ex:["주어 the brain(3인칭 단수)에 동사 수를 맞춰 working을 works로.",
+      "working→works 한 단어 변형. → how the brain works to internalize kinesthetic movements.",
+      "★ to internalize: ~을 내재화하기 위해(부사적 용법)."]},
+];
+
+// ---------- STATE ----------
+let ch2ans={}, ch2graded=false, ch2rendered=false;
+const ch2esc=s=>(s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function ch2norm(s){return (s||"").toLowerCase().replace(/[’']/g,"").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();}
+
+function ch2Start(){ if(!ch2rendered){ch2Render();ch2rendered=true;} show('ch2'); try{document.getElementById('screen-ch2').scrollTop=0;}catch(e){} }
+function ch2Submit(){ if(ch2graded)return; showPassword(); }
+
+function ch2Render(){
+  const q=document.getElementById('ch2-quiz'); let h='';
+  h+='<div class="ch2-sectitle">어법 Grammar</div><div class="ch2-secdesc">8문항 · 밑줄 중 어법상 틀린 것을 고르세요 (2개 고르는 문항 주의)</div>';
+  CH2G.forEach((it,i)=>{h+=ch2mcq(it,i);});
+  h+='<div class="ch2-sectitle">서술형 Writing</div><div class="ch2-secdesc"><b>①</b> 단어를 탭하면 아래 칸에 놓여요. &nbsp;<b>②</b> <b>놓인 단어를 2초 꾹</b> 누르면 형태를 바꾸거나 단어를 추가할 수 있어요.</div>';
+  CH2W.forEach((it,i)=>{h+=ch2write(it,i);});
+  q.innerHTML=h;
+  CH2W.forEach((it,i)=>{ ch2ans["w"+i]=ch2ans["w"+i]||[]; ch2renderArr("w"+i,it); });
+  document.getElementById('ch2-total').textContent=CH2G.length+CH2W.length;
+  ch2updProg();
+}
+function ch2mcq(it,i){
+  const id="cg"+i;
+  const o=it.opts.map((t,k)=>`<div class="ch2-opt" data-k="${k}" onclick="ch2pick('${id}',${k},${it.multi?1:0})"><span class="omk">${k+1}</span><span>${t}</span></div>`).join("");
+  return `<div class="ch2-card" id="${id}"><div class="ch2-qhead"><div class="ch2-qnum">${i+1}</div><div class="ch2-qask">${it.ask}</div></div>
+    <div class="ch2-passage">${it.passage}</div>
+    <div class="ch2-opts">${o}</div><div class="ch2-expl" id="${id}x"></div></div>`;
+}
+function ch2write(it,i){
+  const id="w"+i; const n=CH2G.length+i+1;
+  let body=`<div class="ch2-ko">${ch2esc(it.ko)}</div>`;
+  if(it.cond)body+=`<div class="ch2-cond">조건 · ${it.cond.map(ch2esc).join(" / ")}</div>`;
+  const toks=it.bank.map((b,k)=>`<span class="ch2-tok" data-k="${k}" onclick="ch2place('${id}',${k})">${ch2esc(b.t)}</span>`).join("");
+  body+=`<div class="ch2-bank" id="${id}bank">${toks}</div><div class="ch2-line" id="${id}line"></div>
+    <div class="ch2-hold">💡 <b>아래 칸에 놓인 단어</b>를 2초 꾹 누르면 형태를 바꾸거나 (필요시) 단어를 추가할 수 있어요.</div>
+    <div class="ch2-mini"><button onclick="ch2clear('${id}')">↺ 지우기</button></div>
+    <div class="ch2-ans" id="${id}ans"><span class="lbl">모범답안</span>${ch2esc(it.answer)}</div>`;
+  return `<div class="ch2-card" id="${id}"><div class="ch2-qhead"><div class="ch2-qnum">${n}</div><div class="ch2-qask">&lt;보기&gt;의 단어를 배열하시오</div></div>${body}<div class="ch2-expl" id="${id}x"></div></div>`;
+}
+function ch2pick(id,k,multi){
+  if(ch2graded)return; let cur=ch2ans[id]||[];
+  const el=document.querySelector(`#${id} .ch2-opt[data-k="${k}"]`);
+  if(multi){
+    if(cur.includes(k)){cur=cur.filter(x=>x!==k);el.classList.remove('sel');}
+    else{ if(cur.length>=2){ch2toast("이 문항은 2개까지만 고를 수 있어요 (바꾸려면 먼저 하나 해제)");return;} cur.push(k);el.classList.add('sel'); }
+  }else{ document.querySelectorAll(`#${id} .ch2-opt`).forEach(o=>o.classList.remove('sel')); cur=[k]; el.classList.add('sel'); }
+  ch2ans[id]=cur; ch2updProg();
+}
+function ch2place(id,k){
+  if(ch2graded)return; const it=CH2W[+id.slice(1)]; let cur=ch2ans[id]||[];
+  if(cur.some(p=>p.k===k))return;
+  cur.push({k,f:it.bank[k].t}); ch2ans[id]=cur; ch2renderArr(id,it); ch2updProg();
+}
+function ch2renderArr(id,it){
+  const cur=ch2ans[id]||[]; const line=document.getElementById(id+"line");
+  line.innerHTML=cur.map((p,pos)=>{const b=it.bank[p.k];const ch=(b.v&&p.f!==b.t)?' changed':'';return `<span class="ch2-placed${ch}" data-pos="${pos}">${ch2esc(p.f)}</span>`;}).join("");
+  line.querySelectorAll('.ch2-placed').forEach(el=>ch2bind(id,el));
+  document.querySelectorAll(`#${id}bank .ch2-tok`).forEach(t=>t.classList.toggle('used',cur.some(p=>p.k===+t.dataset.k)));
+}
+let CH2PINCH=false;
+document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)CH2PINCH=true;},{passive:true});
+document.addEventListener('touchend',()=>{setTimeout(()=>CH2PINCH=false,160);},{passive:true});
+function ch2bind(id,el){
+  const pos=+el.dataset.pos; let timer=null,longFired=false,sx=0,sy=0,moved=false;
+  const start=(x,y)=>{longFired=false;moved=false;sx=x;sy=y;timer=setTimeout(()=>{longFired=true;if(!CH2PINCH&&!moved)ch2openT(id,pos,el);},500);};
+  const move=(x,y)=>{if(Math.abs(x-sx)>12||Math.abs(y-sy)>12){moved=true;clearTimeout(timer);}};
+  const end=()=>{clearTimeout(timer);if(longFired||CH2PINCH||moved)return;if(ch2graded)return;let cur=ch2ans[id]||[];cur.splice(pos,1);ch2ans[id]=cur;ch2renderArr(id,CH2W[+id.slice(1)]);ch2updProg();};
+  el.addEventListener('pointerdown',e=>{if(ch2graded)return;start(e.clientX,e.clientY);});
+  el.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointerleave',()=>clearTimeout(timer));
+}
+let CH2TCTX=null;
+function ch2openT(id,pos,el){
+  const it=CH2W[+id.slice(1)]; const p=ch2ans[id][pos]; const b=it.bank[p.k]; const vlist=b.v||[b.t];
+  CH2TCTX={id,pos};
+  document.getElementById('ch2-tvwrap').innerHTML=vlist.map(v=>`<span class="ch2-v${ch2norm(v)===ch2norm(p.f)?' cur':''}" onclick="ch2applyT('${ch2esc(v).replace(/'/g,"\\'")}')">${ch2esc(v)}</span>`).join("");
+  const m=document.getElementById('ch2-tmenu'),ov=document.getElementById('ch2-tovl');
+  ov.classList.add('show');m.classList.add('show');
+  const r=el.getBoundingClientRect();let top=r.bottom+8,left=Math.min(r.left,window.innerWidth-260);
+  if(top+120>window.innerHeight)top=r.top-130;
+  m.style.top=Math.max(8,top)+'px';m.style.left=Math.max(8,left)+'px';
+  document.getElementById('ch2-trm').onclick=()=>{let cur=ch2ans[id]||[];cur.splice(pos,1);ch2ans[id]=cur;ch2renderArr(id,it);ch2updProg();ch2closeT();};
+}
+function ch2applyT(v){if(!CH2TCTX)return;const {id,pos}=CH2TCTX;ch2ans[id][pos].f=v;ch2renderArr(id,CH2W[+id.slice(1)]);ch2closeT();}
+function ch2closeT(){document.getElementById('ch2-tmenu').classList.remove('show');document.getElementById('ch2-tovl').classList.remove('show');CH2TCTX=null;}
+function ch2clear(id){if(ch2graded)return;ch2ans[id]=[];ch2renderArr(id,CH2W[+id.slice(1)]);ch2updProg();}
+function ch2toast(m){const t=document.getElementById('ch2-toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1600);}
+function ch2updProg(){let d=0;CH2G.forEach((it,i)=>{const n=(ch2ans["cg"+i]||[]).length;if(n>=(it.multi?2:1))d++;});CH2W.forEach((it,i)=>{if((ch2ans["w"+i]||[]).length>=it.bank.length)d++;});document.getElementById('ch2-done').textContent=d;}
+function ch2arrStr(id){return (ch2ans[id]||[]).map(p=>p.f).join(" ");}
+function ch2verdict(ok){return `<div class="ch2-verdict ${ok?'ch2-v-ok':'ch2-v-no'}">${ok?'○ 정답':'✕ 오답'}</div>`;}
+function ch2star(p){return ch2esc(p).replace(/★/g,'<span class="ch2-star">★</span>');}
+
+// 비번(핀패드) 통과 후 호출 → 어휘+어법+서술형 합산
+function ch2Grade(){
+  if(ch2graded){return;} ch2graded=true;
+  let gOK=0,wOK=0;
+  CH2G.forEach((it,i)=>{
+    const id="cg"+i, card=document.getElementById(id); card.classList.add('ch2-graded');
+    const sel=(ch2ans[id]||[]).slice().sort((a,b)=>a-b), key=it.ans.slice().sort((a,b)=>a-b);
+    const ok=sel.length===key.length&&sel.every((v,x)=>v===key[x]); if(ok)gOK++;
+    it.opts.forEach((t,k)=>{const el=card.querySelector(`.ch2-opt[data-k="${k}"]`);if(key.includes(k))el.classList.add('correct');else if(sel.includes(k))el.classList.add('wrong');});
+    document.getElementById(id+"x").innerHTML=ch2verdict(ok)+`<span class="ch2-tag">${it.tag}</span>`+it.ex.map(p=>`<p>${ch2star(p)}</p>`).join("");
+  });
+  CH2W.forEach((it,i)=>{
+    const id="w"+i, card=document.getElementById(id); card.classList.add('ch2-graded');
+    const mine=ch2arrStr(id); const ok=it.accept.some(a=>ch2norm(a)===ch2norm(mine)); if(ok)wOK++;
+    document.getElementById(id+"x").innerHTML=ch2verdict(ok)+(mine.trim()?`<p style="color:var(--ink3)">내 답: ${ch2esc(mine)}</p>`:"")+`<span class="ch2-tag">${it.tag}</span>`+it.ex.map(p=>`<p>${ch2star(p)}</p>`).join("");
+  });
+  // 어휘 점수(전역 Q/ans)
+  let vcorr=0; try{Q.forEach(q=>{if(ans[q.id]===q.a)vcorr++;});}catch(e){}
+  const vtot=(typeof Q!=='undefined')?Q.length:100;
+  const c2=gOK+wOK, c2max=CH2G.length+CH2W.length, pct=Math.round(c2/c2max*100);
+  const lvl=pct>=85?"최상위권":pct>=70?"상위권":pct>=50?"중위권":"기초 보완 필요";
+  const sm=document.getElementById('ch2-summary');
+  sm.innerHTML=`<div class="s-ttl">채점 결과</div><div class="s-nm">이름: ${ch2esc(typeof sname!=='undefined'?sname:'')}</div>
+    <div class="s-lbl">문법 · 서술형 점수</div><div class="s-big">${c2} <span style="font-size:18px;color:var(--ink3)">/ ${c2max}</span></div>
+    <div class="s-line">어휘(Chapter 1) ${vcorr} / ${vtot} (${Math.round(vcorr/vtot*100)}%)</div>
+    <div class="s-line">어법 ${gOK}/${CH2G.length} · 서술형 ${wOK}/${CH2W.length}</div>
+    <div class="s-line">문법·서술형 정답률 ${pct}% · ${lvl}</div>
+    <button class="s-reset" onclick="ch2Reset()">↺ 새 학생 / 처음부터</button>`;
+  sm.classList.add('show');
+  const bar=document.querySelector('.ch2-prog'); if(bar)bar.innerHTML=`<b>${c2}/${c2max}</b> 정답 · 아래 해설을 확인하세요`;
+  const sb=document.getElementById('ch2-submitBtn'); if(sb){sb.textContent="채점 완료";sb.disabled=true;}
+  try{document.getElementById('screen-ch2').scrollTop=0;}catch(e){}
+  sm.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function ch2Reset(){ if(!confirm('새 학생을 위해 처음부터 다시 시작할까요?'))return; location.reload(); }
+
 </script>
 <script>
 if('serviceWorker' in navigator){
